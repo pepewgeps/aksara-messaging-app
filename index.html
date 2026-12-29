@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <!-- =====================================
+         AKSARA PROJECT
+         Version: 0.1.0
+         Module: Main Interface
+         Platform: Responsive Web Prototype
+
+         Deskripsi:
+         File utama aplikasi AKSARA.
+         Mengatur struktur halaman, desain,
+         interaksi, dan navigasi dasar.
+    ====================================== -->
+
+    <!-- Pengaturan karakter dan responsivitas -->
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#e8edf5">
+
+    <title>AKSARA - Messaging Application</title>
+
+    <style>
+
+    /* =====================================
+       01. GLOBAL CONFIGURATION
+
+       Mengatur tampilan dasar seluruh halaman.
+    ====================================== */
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: -apple-system,
+                     BlinkMacSystemFont,
+                     sans-serif;
+
+        background: #e8edf5;
+        color: #26334a;
+
+        min-height: 100vh;
+        padding: 25px 18px 110px;
+
+        transition: background 0.3s,
+                    color 0.3s;
+    }
+
+    /* Membatasi lebar aplikasi */
+    .app {
+        max-width: 480px;
+        margin: auto;
+    }
+
+
+    /* =====================================
+       02. NEOMORPHISM DESIGN SYSTEM
+
+       Mengatur efek timbul dan tenggelam
+       pada komponen aplikasi.
+    ====================================== */
+
+    :root {
+        --background: #e8edf5;
+        --text: #26334a;
+        --shadow-dark: #c4cad3;
+        --shadow-light: #ffffff;
+        --primary: #557cff;
+    }
+
+    .neu-raised {
+        background: var(--background);
+
+        box-shadow:
+            5px 5px 12px var(--shadow-dark),
+            -5px -5px 12px var(--shadow-light);
+    }
+
+    .neu-inset {
+        background: var(--background);
+
+        box-shadow:
+            inset 4px 4px 9px var(--shadow-dark),
+            inset -4px -4px 9px var(--shadow-light);
+    }
+
+
+    /* =====================================
+       03. HEADER SECTION
+
+       Menampilkan logo dan tombol tema.
+    ====================================== */
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 15px 0 38px;
+    }
+
+    .logo {
+        font-size: 29px;
+        font-weight: 800;
+        letter-spacing: 4px;
+    }
+
+    .tagline {
+        font-size: 11px;
+        opacity: 0.6;
+        margin-top: 5px;
+    }
+
+    .theme-button {
+        width: 48px;
+        height: 48px;
+        border: none;
+        border-radius: 16px;
+        font-size: 21px;
+        color: inherit;
+        cursor: pointer;
+    }
+
+
+    /* =====================================
+       04. WELCOME SECTION
+
+       Menampilkan sapaan pengguna.
+    ====================================== */
+
+    .welcome {
+        margin-bottom: 25px;
+    }
+
+    .welcome h2 {
+        font-size: 25px;
+        margin-bottom: 8px;
+    }
+
+    .welcome p {
+        font-size: 13px;
+        opacity: 0.6;
+    }
+
+
+    /* =====================================
+       05. SEARCH COMPONENT
+
+       Kolom pencarian percakapan.
+    ====================================== */
+
+    .search {
+        width: 100%;
+        padding: 17px;
+        border: none;
+        outline: none;
+        border-radius: 17px;
+
+        font-size: 14px;
+        color: inherit;
+
+        margin-bottom: 30px;
+    }
+
+
+    /* =====================================
+       06. CHAT LIST SECTION
+
+       Mengatur judul daftar percakapan.
+    ====================================== */
+
+    .section-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+
+    .section-title h3 {
+        font-size: 19px;
+    }
+
+    .section-title span {
+        font-size: 12px;
+        color: var(--primary);
+    }
+
+
+    /* =====================================
+       07. CHAT ITEM COMPONENT
+
+       Komponen kartu percakapan.
+       Setiap kartu berisi avatar, nama,
+       pesan terakhir, dan waktu pesan.
+    ====================================== */
+
+    .chat {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+
+        padding: 15px;
+        border-radius: 20px;
+        margin-bottom: 15px;
+
+        cursor: pointer;
+
+        transition: transform 0.2s;
+    }
+
+    .chat:active {
+        transform: scale(0.98);
+    }
+
+    /* Avatar pengguna */
+    .avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 17px;
+
+        display: grid;
+        place-items: center;
+
+        font-size: 25px;
+
+        background: linear-gradient(
+            145deg,
+            #dce7ff,
+            #a9c2ff
+        );
+    }
+
+    /* Informasi percakapan */
+    .info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .info h4 {
+        font-size: 15px;
+        margin-bottom: 6px;
+    }
+
+    .info p {
+        font-size: 12px;
+        opacity: 0.6;
+
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    /* Waktu pesan */
+    .time {
+        font-size: 10px;
+        opacity: 0.6;
+    }
+
+
+    /* =====================================
+       08. BOTTOM NAVIGATION
+
+       Navigasi utama aplikasi.
+       Untuk prototype ini, navigasi
+       masih menggunakan simulasi.
+    ====================================== */
+
+    nav {
+        position: fixed;
+        bottom: 15px;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        width: calc(100% - 30px);
+        max-width: 450px;
+
+        padding: 15px;
+        border-radius: 23px;
+
+        display: flex;
+        justify-content: space-around;
+
+        z-index: 100;
+    }
+
+    nav button {
+        border: none;
+        background: transparent;
+        box-shadow: none;
+
+        font-size: 21px;
+        padding: 8px;
+
+        cursor: pointer;
+        color: inherit;
+    }
+
+    nav button.active {
+        color: var(--primary);
+    }
+
+
+    /* =====================================
+       09. DARK MODE
+
+       Mengubah warna dasar dan bayangan
+       ketika pengguna mengaktifkan tema gelap.
+    ====================================== */
+
+    body.dark {
+        --background: #1b2030;
+        --text: #edf2ff;
+        --shadow-dark: #111522;
+        --shadow-light: #252b3d;
+
+        background: var(--background);
+        color: var(--text);
+    }
+
+    body.dark .avatar {
+        background: linear-gradient(
+            145deg,
+            #394767,
+            #252e46
+        );
+    }
+
+
+    /* =====================================
+       10. RESPONSIVE DESIGN
+
+       Penyesuaian untuk layar kecil.
+    ====================================== */
+
+    @media (max-width: 360px) {
+
+        .logo {
+            font-size: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 21px;
+        }
+
+        .chat {
+            padding: 12px;
+        }
+
+    }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =====================================
+         11. APPLICATION CONTAINER
+
+         Seluruh komponen utama aplikasi
+         berada di dalam container ini.
+    ====================================== -->
+
+    <div class="app">
+
+
+        <!-- HEADER -->
+        <header>
+
+            <div>
+                <div class="logo">AKSARA.</div>
+
+                <div class="tagline">
+                    Every Message Has a Meaning.
+                </div>
+            </div>
+
+            <!-- Tombol pengubah tema -->
+            <button
+                class="theme-button neu-raised"
+                onclick="toggleTheme()"
+                aria-label="Ganti tema">
+
+                ☾
+
+            </button>
+
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="welcome">
+
+            <h2>Halo, Selamat Datang 👋</h2>
+
+            <p>
+                Temukan kembali koneksi dan ceritamu.
+            </p>
+
+        </section>
+
+
+        <!-- SEARCH -->
+        <input
+            class="search neu-inset"
+            type="search"
+            placeholder="⌕  Cari percakapan..."
+            oninput="searchChat(this.value)"
+        >
+
+
+        <!-- CHAT LIST TITLE -->
+        <div class="section-title">
+
+            <h3>Messages</h3>
+
+            <span>See all</span>
+
+        </div>
+
+
+        <!-- CHAT LIST -->
+        <section id="chatList">
+
+
+            <!-- CHAT ITEM 01 -->
+            <div class="chat neu-raised">
+
+                <div class="avatar">👩🏻</div>
+
+                <div class="info">
+                    <h4>Sarah</h4>
+                    <p>Hai! Apa kabar hari ini?</p>
+                </div>
+
+                <span class="time">09.30</span>
+
+            </div>
+
+
+            <!-- CHAT ITEM 02 -->
+            <div class="chat neu-raised">
+
+                <div class="avatar">👨🏻</div>
+
+                <div class="info">
+                    <h4>Michael</h4>
+                    <p>📷 Mengirim sebuah foto</p>
+                </div>
+
+                <span class="time">08.45</span>
+
+            </div>
+
+
+            <!-- CHAT ITEM 03 -->
+            <div class="chat neu-raised">
+
+                <div class="avatar">👩🏼</div>
+
+                <div class="info">
+                    <h4>Jessica</h4>
+                    <p>Jangan lupa nanti ya! ❤️</p>
+                </div>
+
+                <span class="time">Kemarin</span>
+
+            </div>
+
+
+            <!-- CHAT ITEM 04 -->
+            <div class="chat neu-raised">
+
+                <div class="avatar">👨🏽</div>
+
+                <div class="info">
+                    <h4>David</h4>
+                    <p>Terima kasih banyak!</p>
+                </div>
+
+                <span class="time">Kemarin</span>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- =====================================
+         12. BOTTOM NAVIGATION
+
+         Menu navigasi utama:
+         Chat, Calls, Contacts, Profile.
+    ====================================== -->
+
+    <nav class="neu-raised">
+
+        <button
+            class="active"
+            onclick="changeTab(this, 'Chat')">
+            💬
+        </button>
+
+        <button onclick="changeTab(this, 'Calls')">
+            📞
+        </button>
+
+        <button onclick="changeTab(this, 'Contacts')">
+            👥
+        </button>
+
+        <button onclick="changeTab(this, 'Profile')">
+            👤
+        </button>
+
+    </nav>
+
+
+    <!-- =====================================
+         13. JAVASCRIPT APPLICATION LOGIC
+
+         Mengatur interaksi dasar aplikasi.
+    ====================================== -->
+
+    <script>
+
+
+    /**
+     * FUNCTION: toggleTheme()
+     *
+     * Tujuan:
+     * Mengubah tampilan Light Mode
+     * menjadi Dark Mode dan sebaliknya.
+     *
+     * Cara kerja:
+     * Menambahkan atau menghapus class
+     * "dark" pada elemen body.
+     *
+     * Parameter: Tidak ada.
+     * Output: Perubahan tema halaman.
+     */
+
+    function toggleTheme() {
+
+        document.body.classList.toggle('dark');
+
+    }
+
+
+    /**
+     * FUNCTION: searchChat()
+     *
+     * Tujuan:
+     * Mencari percakapan berdasarkan
+     * nama pengguna atau isi pesan.
+     *
+     * Parameter:
+     * value = teks pencarian.
+     *
+     * Output:
+     * Menampilkan percakapan yang cocok.
+     */
+
+    function searchChat(value) {
+
+        const chats = document.querySelectorAll('.chat');
+
+        chats.forEach(chat => {
+
+            const content = chat.innerText.toLowerCase();
+
+            const keyword = value.toLowerCase();
+
+            chat.style.display =
+                content.includes(keyword)
+                ? 'flex'
+                : 'none';
+
+        });
+
+    }
+
+
+    /**
+     * FUNCTION: changeTab()
+     *
+     * Tujuan:
+     * Mengubah status menu navigasi.
+     *
+     * Parameter:
+     * button = tombol yang dipilih.
+     * name = nama menu.
+     *
+     * Output:
+     * Mengubah tombol aktif dan
+     * menampilkan notifikasi sementara.
+     */
+
+    function changeTab(button, name) {
+
+        document.querySelectorAll('nav button')
+            .forEach(btn => {
+
+                btn.classList.remove('active');
+
+            });
+
+        button.classList.add('active');
+
+        alert(name + ' akan segera dikembangkan!');
+
+    }
+
+
+    </script>
+
+</body>
+</html>
