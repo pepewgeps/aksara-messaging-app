@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#e8edf5">
+
+    <title>AKSARA — Welcome</title>
+
+    <!-- FONT UTAMA -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        /* =====================================
+           01. GLOBAL CONFIGURATION
+        ===================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        /* =====================================
+           02. FOUR THEMES
+        ===================================== */
+
+        body[data-theme="light"] {
+            --bg: #e8edf5;
+            --surface: #e8edf5;
+            --text: #26334a;
+            --muted: #8490a4;
+            --dark-shadow: #c5ccd6;
+            --light-shadow: #ffffff;
+            --primary: #557cff;
+        }
+
+        body[data-theme="dark"] {
+            --bg: #171c29;
+            --surface: #202738;
+            --text: #edf2ff;
+            --muted: #9ba8c1;
+            --dark-shadow: #101521;
+            --light-shadow: #293349;
+            --primary: #7b9cff;
+        }
+
+        body[data-theme="pastel"] {
+            --bg: #f5edf8;
+            --surface: #f5edf8;
+            --text: #483c59;
+            --muted: #a08cae;
+            --dark-shadow: #d9cde0;
+            --light-shadow: #ffffff;
+            --primary: #bd8be8;
+        }
+
+        body[data-theme="liquid-glass"] {
+            --bg: #e4edfa;
+            --surface: rgba(255,255,255,0.45);
+            --text: #26334a;
+            --muted: #718198;
+            --dark-shadow: rgba(75,100,140,0.16);
+            --light-shadow: rgba(255,255,255,0.8);
+            --primary: #557cff;
+
+            background:
+                radial-gradient(circle at 10% 10%, #bcd6ff, transparent 40%),
+                radial-gradient(circle at 90% 90%, #dfc7ff, transparent 40%),
+                #e4edfa;
+        }
+
+        /* =====================================
+           03. MAIN CONTAINER
+        ===================================== */
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo h1 {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: 8px;
+        }
+
+        .logo p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* =====================================
+           04. AUTHENTICATION CARD
+        ===================================== */
+
+        .card {
+            background: var(--surface);
+            padding: 28px;
+            border-radius: 28px;
+
+            box-shadow:
+                9px 9px 18px var(--dark-shadow),
+                -9px -9px 18px var(--light-shadow);
+        }
+
+        .card h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        /* =====================================
+           05. INPUT FIELDS
+        ===================================== */
+
+        .input-group {
+            margin-bottom: 17px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            outline: none;
+            border-radius: 14px;
+
+            background: var(--surface);
+            color: var(--text);
+
+            box-shadow:
+                inset 5px 5px 10px var(--dark-shadow),
+                inset -5px -5px 10px var(--light-shadow);
+        }
+
+        .input-group input::placeholder {
+            color: var(--muted);
+        }
+
+        /* =====================================
+           06. BUTTONS
+        ===================================== */
+
+        .main-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 14px;
+
+            background: var(--primary);
+            color: white;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            margin-top: 10px;
+        }
+
+        .main-button:active {
+            transform: scale(0.97);
+        }
+
+        .secondary-button {
+            border: none;
+            background: transparent;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .form-footer button {
+            margin-left: 4px;
+        }
+
+        .forgot {
+            display: block;
+            text-align: right;
+            margin-top: 12px;
+        }
+
+        /* =====================================
+           07. FORM VISIBILITY
+        ===================================== */
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        /* =====================================
+           08. STATUS MESSAGE
+        ===================================== */
+
+        .status {
+            display: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        /* =====================================
+           09. THEME SELECTOR
+        ===================================== */
+
+        .theme-selector {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .theme-selector button {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 3px solid var(--surface);
+            cursor: pointer;
+        }
+
+        .theme-selector button:nth-child(1) {
+            background: #e8edf5;
+        }
+
+        .theme-selector button:nth-child(2) {
+            background: #171c29;
+        }
+
+        .theme-selector button:nth-child(3) {
+            background: #bd8be8;
+        }
+
+        .theme-selector button:nth-child(4) {
+            background: linear-gradient(135deg, #80d7e8, #bd8be8);
+        }
+
+        /* =====================================
+           10. RESPONSIVE DESIGN
+        ===================================== */
+
+        @media (max-width: 360px) {
+            .card {
+                padding: 22px;
+            }
+
+            .logo h1 {
+                font-size: 32px;
+            }
+        }
+
+    </style>
+</head>
+
+<body data-theme="light">
+
+    <main class="container">
+
+        <!-- LOGO AKSARA -->
+
+        <header class="logo">
+            <h1>AKSARA.</h1>
+            <p>Every Message Has a Meaning.</p>
+        </header>
+
+        <section class="card">
+
+            <!-- STATUS MESSAGE -->
+
+            <div id="statusMessage" class="status"></div>
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm" class="auth-form active">
+
+                <h2>Welcome Back 👋</h2>
+
+                <p class="description">
+                    Masuk dan lanjutkan ceritamu bersama AKSARA.
+                </p>
+
+                <div class="input-group">
+                    <label for="loginEmail">Email</label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Masukkan email"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label for="loginPassword">Password</label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                        required>
+                </div>
+
+                <button type="submit" class="main-button">
+                    Login
+                </button>
+
+                <div class="forgot">
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="showForgot">
+                        Lupa Password?
+                    </button>
+                </div>
+
+                <div class="form-footer">
+                    Belum punya akun?
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="showRegister">
+                        Daftar Sekarang
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- REGISTER FORM -->
+
+            <form id="registerForm" class="auth-form">
+
+                <h2>Create Account ✨</h2>
+
+                <p class="description">
+                    Buat akun dan mulai perjalananmu bersama AKSARA.
+                </p>
+
+                <div class="input-group">
+                    <label for="registerName">Nama Lengkap</label>
+
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Nama kamu"
+                        autocomplete="name"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label for="registerEmail">Email</label>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Email aktif"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label for="registerPassword">Password</label>
+
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Minimal 6 karakter"
+                        autocomplete="new-password"
+                        minlength="6"
+                        required>
+                </div>
+
+                <button type="submit" class="main-button">
+                    Create Account
+                </button>
+
+                <div class="form-footer">
+                    Sudah punya akun?
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="showLogin">
+                        Login
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- FORGOT PASSWORD FORM -->
+
+            <form id="forgotForm" class="auth-form">
+
+                <h2>Reset Password</h2>
+
+                <p class="description">
+                    Masukkan email untuk menerima tautan reset password.
+                </p>
+
+                <div class="input-group">
+                    <label for="forgotEmail">Email</label>
+
+                    <input
+                        type="email"
+                        id="forgotEmail"
+                        placeholder="Masukkan email"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <button type="submit" class="main-button">
+                    Kirim Tautan Reset
+                </button>
+
+                <div class="form-footer">
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="backToLogin">
+                        Kembali ke Login
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- THEME SELECTOR -->
+
+        <div class="theme-selector">
+
+            <button data-theme="light"
+                    aria-label="Soft Light"></button>
+
+            <button data-theme="dark"
+                    aria-label="Dark Futuristic"></button>
+
+            <button data-theme="pastel"
+                    aria-label="Colorful Pastel"></button>
+
+            <button data-theme="liquid-glass"
+                    aria-label="Liquid Glass"></button>
+
+        </div>
+
+    </main>
+
+    <!-- AUTHENTICATION MODULE -->
+
+    <script type="module">
+
+        /**
+         * =====================================
+         * AKSARA AUTHENTICATION INTERFACE
+         * VERSION 0.3.0
+         * =====================================
+         */
+
+        // Mengambil fungsi autentikasi dari auth.js.
+        import {
+            registerUser,
+            loginUser,
+            resetUserPassword
+        } from "./auth.js";
+
+
+        /* =====================================
+           01. ELEMENT REFERENCES
+        ===================================== */
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const registerForm =
+            document.getElementById("registerForm");
+
+        const forgotForm =
+            document.getElementById("forgotForm");
+
+        const statusMessage =
+            document.getElementById("statusMessage");
+
+
+        /* =====================================
+           02. FORM NAVIGATION
+        ===================================== */
+
+        /**
+         * Menampilkan form yang dipilih
+         * dan menyembunyikan form lainnya.
+         */
+
+        function showForm(form) {
+
+            document.querySelectorAll(".auth-form")
+                .forEach(item => {
+                    item.classList.remove("active");
+                });
+
+            form.classList.add("active");
+
+            hideStatus();
+
+        }
+
+
+        document.getElementById("showRegister")
+            .addEventListener("click", () => {
+                showForm(registerForm);
+            });
+
+
+        document.getElementById("showLogin")
+            .addEventListener("click", () => {
+                showForm(loginForm);
+            });
+
+
+        document.getElementById("showForgot")
+            .addEventListener("click", () => {
+                showForm(forgotForm);
+            });
+
+
+        document.getElementById("backToLogin")
+            .addEventListener("click", () => {
+                showForm(loginForm);
+            });
+
+
+        /* =====================================
+           03. STATUS MESSAGE
+        ===================================== */
+
+        /**
+         * Menampilkan pesan hasil proses.
+         */
+
+        function showStatus(message, success = false) {
+
+            statusMessage.textContent = message;
+
+            statusMessage.style.background =
+                success
+                ? "rgba(56,217,139,0.15)"
+                : "rgba(255,90,90,0.15)";
+
+            statusMessage.classList.add("show");
+
+        }
+
+
+        /**
+         * Menyembunyikan pesan hasil proses.
+         */
+
+        function hideStatus() {
+
+            statusMessage.classList.remove("show");
+
+        }
+
+
+        /* =====================================
+           04. REGISTER PROCESS
+        ===================================== */
+
+        registerForm.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById("registerName").value.trim();
+
+            const email =
+                document.getElementById("registerEmail").value.trim();
+
+            const password =
+                document.getElementById("registerPassword").value;
+
+            const result =
+                await registerUser(name, email, password);
+
+            showStatus(result.message, result.success);
+
+            if (result.success) {
+
+                registerForm.reset();
+
+                setTimeout(() => {
+                    showForm(loginForm);
+                }, 2500);
+
+            }
+
+        });
+
+
+        /* =====================================
+           05. LOGIN PROCESS
+        ===================================== */
+
+        loginForm.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const email =
+                document.getElementById("loginEmail").value.trim();
+
+            const password =
+                document.getElementById("loginPassword").value;
+
+            const result =
+                await loginUser(email, password);
+
+            showStatus(result.message, result.success);
+
+            if (result.success) {
+
+                // Berpindah ke halaman utama setelah login.
+                setTimeout(() => {
+                    window.location.href = "./index.html";
+                }, 1000);
+
+            }
+
+        });
+
+
+        /* =====================================
+           06. PASSWORD RESET
+        ===================================== */
+
+        forgotForm.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const email =
+                document.getElementById("forgotEmail").value.trim();
+
+            const result =
+                await resetUserPassword(email);
+
+            showStatus(result.message, result.success);
+
+        });
+
+
+        /* =====================================
+           07. THEME SYSTEM
+        ===================================== */
+
+        /**
+         * Mengatur tema halaman login.
+         * Tema disimpan menggunakan localStorage.
+         */
+
+        function setTheme(theme) {
+
+            document.body.dataset.theme = theme;
+
+            try {
+                localStorage.setItem("aksaraTheme", theme);
+            } catch (error) {
+                console.warn("Gagal menyimpan tema:", error);
+            }
+
+        }
+
+
+        document.querySelectorAll("[data-theme]")
+            .forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    setTheme(button.dataset.theme);
+
+                });
+
+            });
+
+
+        /* =====================================
+           08. LOAD SAVED THEME
+        ===================================== */
+
+        const savedTheme =
+            localStorage.getItem("aksaraTheme") || "light";
+
+        const validThemes = [
+            "light",
+            "dark",
+            "pastel",
+            "liquid-glass"
+        ];
+
+        setTheme(
+            validThemes.includes(savedTheme)
+                ? savedTheme
+                : "light"
+        );
+
+    </script>
+
+</body>
+</html>
