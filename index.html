@@ -155,24 +155,43 @@ body[data-theme="pastel"] {
 }
 
 
-/* TEMA 4: HYBRID */
+/* ==============================================
+   THEME 4: LIQUID GLASS
 
-body[data-theme="hybrid"] {
+   Deskripsi:
+   Menggunakan material transparan,
+   efek kaca buram, dan pantulan cahaya.
+================================================ */
 
-    --bg: #dfe5ee;
-    --surface: #263247;
+body[data-theme="liquid-glass"] {
 
-    --text: #25334a;
-    --muted: #788398;
+    --bg: #dce8f5;
 
-    --shadow-dark: #bdc5d1;
-    --shadow-light: #ffffff;
+    --surface: rgba(255, 255, 255, 0.42);
 
-    --primary: #597eff;
+    --text: #26334a;
+    --muted: #718198;
+
+    --shadow-dark: rgba(105, 130, 165, 0.20);
+    --shadow-light: rgba(255, 255, 255, 0.75);
+
+    --primary: #557cff;
     --accent: #80d7e8;
 
-    --badge: #597eff;
+    --badge: #557cff;
 
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            #c4d9ff,
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            #d9c9ff,
+            transparent 40%
+        ),
+        #eaf0f8;
 }
 
 
@@ -199,6 +218,62 @@ body[data-theme="hybrid"] {
     box-shadow:
         inset 5px 5px 10px var(--shadow-dark),
         inset -5px -5px 10px var(--shadow-light);
+
+}
+    /* ==============================================
+   LIQUID GLASS MATERIAL
+
+   Memberikan efek kaca transparan dan blur.
+================================================ */
+
+body[data-theme="liquid-glass"] .neu-raised,
+body[data-theme="liquid-glass"] .neu-inset {
+
+    background: rgba(255, 255, 255, 0.35);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+
+    box-shadow:
+        0 8px 32px rgba(55, 85, 130, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.75);
+
+}
+
+/* Kartu percakapan Liquid Glass */
+
+body[data-theme="liquid-glass"] .chat {
+
+    background: rgba(255, 255, 255, 0.38);
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+
+}
+
+/* Navigasi kaca transparan */
+
+body[data-theme="liquid-glass"] nav {
+
+    background: rgba(255, 255, 255, 0.45);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(255, 255, 255, 0.75);
+
+}
+
+/* Avatar dengan efek kaca */
+
+body[data-theme="liquid-glass"] .avatar {
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.85),
+        rgba(130, 170, 255, 0.45)
+    );
 
 }
 
@@ -795,11 +870,11 @@ body[data-theme="hybrid"] .chat .time {
             </button>
 
             <button class="theme-option"
-                    onclick="setTheme('hybrid')">
+        onclick="setTheme('liquid-glass')">
 
-                ⚡ Hybrid Mode
+    🫧 Liquid Glass
 
-            </button>
+</button>
 
         </div>
 
@@ -1060,7 +1135,7 @@ function setTheme(theme) {
         'light',
         'dark',
         'pastel',
-        'hybrid'
+        'liquid-glass'
     ];
 
     // Validasi nama tema.
@@ -1082,7 +1157,7 @@ function setTheme(theme) {
         light: '#e8edf5',
         dark: '#171c29',
         pastel: '#f5edf8',
-        hybrid: '#dfe5ee'
+        'liquid-glass': '#dce8f5'
     };
 
     document.querySelector(
@@ -1144,6 +1219,12 @@ function loadSavedTheme() {
 
     const savedTheme =
         localStorage.getItem('aksaraTheme') || 'light';
+
+    // Migrasi preferensi tema versi sebelumnya.
+
+    if (savedTheme === 'hybrid') {
+
+        savedTheme = 'liquid-glass';
 
     setTheme(savedTheme);
 
