@@ -24,12 +24,12 @@ import { getAuth } from
  * Project Settings > Your Apps > SDK Config.
  */
 const firebaseConfig = {
-    apiKey: "MASUKKAN_API_KEY",
-    authDomain: "MASUKKAN_AUTH_DOMAIN",
-    projectId: "MASUKKAN_PROJECT_ID",
-    storageBucket: "MASUKKAN_STORAGE_BUCKET",
-    messagingSenderId: "MASUKKAN_MESSAGING_SENDER_ID",
-    appId: "MASUKKAN_APP_ID"
+  apiKey: "AIzaSyAaXqO6A72oKDikZA5ewEeZSOXvzoIj4rE",
+  authDomain: "aksara-b60d6.firebaseapp.com",
+  projectId: "aksara-b60d6",
+  storageBucket: "aksara-b60d6.firebasestorage.app",
+  messagingSenderId: "746594404952",
+  appId: "1:746594404952:web:5b3d1691f451540edb582d"
 };
 
 /**
