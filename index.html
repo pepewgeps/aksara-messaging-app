@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<html>
 <html lang="id">
 <head>
     <!-- ========================================
@@ -240,6 +240,93 @@
     .theme-option.active {
         border: 2px solid var(--primary);
     }
+        /* ========================================
+   USER PROFILE CARD
+   Menampilkan identitas pengguna.
+========================================= */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+}
+
+.user-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 17px;
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: white;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.user-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-details h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.user-details p {
+    font-size: 11px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.logout-button {
+    border: none;
+    border-radius: 12px;
+    padding: 10px;
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+        <!-- ======================================
+     USER PROFILE
+     Identitas pengguna yang sedang login.
+======================================= -->
+
+<section class="user-profile neu-raised">
+
+    <!-- Avatar berupa inisial nama pengguna -->
+    <div class="user-avatar" id="userAvatar">
+        A
+    </div>
+
+    <!-- Informasi akun pengguna -->
+    <div class="user-details">
+
+        <h3 id="userName">
+            Pengguna AKSARA
+        </h3>
+
+        <p id="userEmail">
+            Memuat email...
+        </p>
+
+    </div>
+
+    <!-- Tombol keluar akun -->
+    <button
+        class="logout-button"
+        id="logoutButton"
+        type="button">
+
+        Logout
+
+    </button>
+
+</section>
     /* ========================================
        07. WELCOME SECTION
        Sapaan pengguna.
